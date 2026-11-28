@@ -25,6 +25,11 @@ create table if not exists public.calendar_days (
 create index if not exists idx_calendars_slug on public.calendars(slug);
 create index if not exists idx_calendar_days_calendar_id on public.calendar_days(calendar_id);
 
+-- Permessi espliciti per i ruoli anon e authenticated
+grant usage on schema public to anon, authenticated;
+grant all on public.calendars to anon, authenticated;
+grant all on public.calendar_days to anon, authenticated;
+
 -- RLS (Row Level Security) - accesso pubblico per creazione e condivisione tramite link univoco
 alter table public.calendars enable row level security;
 alter table public.calendar_days enable row level security;
